@@ -1,0 +1,28 @@
+{
+    "security": {
+        "access_key": "5599",
+        "enable_logging": false
+    },
+    "proxy": {
+        "target_base_url": "https://api.example.com/v1",
+        "target_name": "Example API"
+    },
+    "pricing": {
+        "source_url": "https://openrouter.ai/api/v1/models",
+        "cache_file": "pricing_cache.json",
+        "cache_ttl": 86400
+    },
+    "logging": {
+        "log_file": "traffic.log",
+        "max_log_size": 524288
+    },
+    "token_settings": {
+        "max_context_tokens": 200000,
+        "prompt_divisor": 3.5,
+        "completion_divisor": 14.0
+    },
+    "headers": {
+        "referer": "https://example.com",
+        "title": "Universal Proxy"
+    }
+}
