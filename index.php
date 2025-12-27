@@ -143,7 +143,7 @@ function getModelPrice($modelId) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' || ($_SERVER['REQUEST_METHOD'] === 'GET' && !empty($requestEndpoint))) {
 
-    // Определяем, куда слать запрос внутри VoidAI
+    // Определяем, куда слать запрос внутри целевого API
     // Если endpoint пустой, считаем что это chat/completions (дефолт)
     $targetEndpoint = empty($requestEndpoint) ? 'chat/completions' : $requestEndpoint;
 
@@ -159,7 +159,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || ($_SERVER['REQUEST_METHOD'] === 'GE
     header('X-Accel-Buffering: no');
     header('X-Context-Window: ' . $MAX_CONTEXT_TOKENS); // Хардкод 200к
 
-    // Достаем Auth Token для VoidAI
+    // Достаем Auth Token для целевого API
     $authHeader = null;
     if (isset($_SERVER['HTTP_AUTHORIZATION'])) {
         $authHeader = $_SERVER['HTTP_AUTHORIZATION'];
@@ -275,7 +275,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || ($_SERVER['REQUEST_METHOD'] === 'GE
 
     } else {
         // --- ЛОГИКА ДЛЯ ДРУГИХ ЗАПРОСОВ (/models и т.д.) ---
-        // Просто прокидываем запрос на VoidAI и отдаем ответ как есть.
+        // Просто прокидываем запрос на целевой API и отдаем ответ как есть.
 
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $finalUrl);
